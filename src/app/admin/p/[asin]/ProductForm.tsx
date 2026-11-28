@@ -31,7 +31,7 @@ export function ProductForm({ product, categories }: { product: AdminProduct | n
 
       <div className="card grid gap-5 p-6">
         {isNew ? (
-          <Field label="Link Amazon o ASIN" hint="Va bene anche un link amzn.to. Il tuo tag viene aggiunto in automatico.">
+          <Field label="Link Amazon o ASIN" hint="Vanno bene anche i link corti (amzn.to, amzn.eu, link.amazon). Il tuo tag viene aggiunto in automatico.">
             <input name="link" required placeholder="https://www.amazon.it/dp/… oppure https://amzn.to/…" className="field" autoFocus defaultValue={d.link} />
           </Field>
         ) : (
