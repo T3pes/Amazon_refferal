@@ -1,8 +1,8 @@
 import "server-only";
 import { extractAsin } from "@/lib/affiliate";
 
-// Short link di Amazon: amzn.to / amzn.eu / a.co e il nuovo link.amazon di SiteStripe
-const SHORT_HOSTS = new Set(["amzn.to", "amzn.eu", "a.co", "link.amazon", "www.link.amazon"]);
+// Short link di Amazon: amzn.to / amzn.eu / a.co e il nuovo link.amazon di SiteStripe (passa da amzlinks.in)
+const SHORT_HOSTS = new Set(["amzn.to", "amzn.eu", "a.co", "link.amazon", "www.link.amazon", "amzlinks.in"]);
 const AMAZON_HOST = /(^|\.)amazon\.[a-z.]+$/;
 
 async function nextHop(url: URL): Promise<URL | null> {
