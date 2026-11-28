@@ -16,3 +16,10 @@ test("solo link: nome vuoto", () => {
 test("testo senza link", () => {
   assert.deepEqual(parseShare("Echo Dot nero"), { link: null, name: "Echo Dot nero" });
 });
+
+test("emoji iniziale separata dal nome della categoria", async () => {
+  const { splitEmoji } = await import("./bot-share.ts");
+  assert.deepEqual(splitEmoji("🎮 Videogiochi"), { emoji: "🎮", name: "Videogiochi" });
+  assert.deepEqual(splitEmoji("❤️Salute"), { emoji: "❤️", name: "Salute" });
+  assert.deepEqual(splitEmoji("Animali"), { emoji: "", name: "Animali" });
+});

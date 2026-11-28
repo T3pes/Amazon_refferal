@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   try {
     const update = (await request.json()) as Update;
     await handleUpdate(update, key);
-    if (update.callback_query) revalidateTag("catalog", { expire: 0 });
+    revalidateTag("catalog", { expire: 0 }); // prodotti o categorie appena cambiati
   } catch (err) {
     console.error("Bot Telegram:", (err as Error).message);
   }
