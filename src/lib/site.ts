@@ -1,4 +1,4 @@
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://amazonrefferal.vercel.app";
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dealsforever.vercel.app";
 
 export const SITE = {
   /** Indirizzo pubblico, senza "/" finale (cambialo con NEXT_PUBLIC_SITE_URL quando avrai un dominio) */
