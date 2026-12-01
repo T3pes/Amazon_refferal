@@ -123,3 +123,46 @@ export async function getItems(asins: string[]): Promise<Map<string, LiveData>> 
   }
   return out;
 }
+
+export type FoundItem = { asin: string; live: LiveData };
+
+/**
+ * Cerca prodotti in offerta (es. sconto ≥40%) con la Creators API.
+ * Restituisce null se l'API non risponde (account non ancora idoneo, credenziali…).
+ */
+export async function searchDeals(keywords: string, minSavingPercent = 40, itemCount = 10): Promise<FoundItem[] | null> {
+  if (!creatorsApiConfigured()) return null;
+  try {
+    const token = await getToken();
+    const res = await fetch(`${API_BASE}/catalog/v1/searchItems`, {
+      method: "POST",
+      headers: {
+        Authorization: credentialVersion().startsWith("2.") ? `Bearer ${token}, Version ${credentialVersion()}` : `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "x-marketplace": AMAZON_DOMAIN,
+      },
+      body: JSON.stringify({
+        keywords,
+        searchIndex: "All",
+        itemCount: Math.min(10, itemCount),
+        minSavingPercent,
+        availability: "Available",
+        marketplace: AMAZON_DOMAIN,
+        partnerTag: partnerTag(),
+        resources: RESOURCES,
+      }),
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      lastCreatorsError = `searchItems: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`;
+      console.warn(`Creators API ${lastCreatorsError}`);
+      return null;
+    }
+    const data: any = await res.json();
+    const items: any[] = data?.searchResult?.items ?? data?.searchItemsResult?.items ?? [];
+    return items.filter((i) => i?.asin).map((i) => ({ asin: String(i.asin), live: toLive(i) }));
+  } catch (err) {
+    lastCreatorsError = (err as Error).message;
+    return null;
+  }
+}

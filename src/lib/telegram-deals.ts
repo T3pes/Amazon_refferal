@@ -14,7 +14,7 @@ const pause = () => new Promise((r) => setTimeout(r, 1200)); // limite Telegram 
  * 1. le offerte nuove (o con sconto più alto), se Amazon fornisce i dati;
  * 2. i prodotti aggiunti a mano e mai inviati prima (funziona anche senza Creators API).
  */
-export async function publishNewDeals(max = 5): Promise<DealsRun> {
+export async function publishNewDeals(max = 10): Promise<DealsRun> {
   const run: DealsRun = { inviate: [], giaInviate: 0, offerte: 0, novita: 0, note: [] };
   const cfg = telegramConfigured();
   if (!cfg.token || !cfg.chat) return { ...run, note: ["Telegram non configurato su Vercel."] };

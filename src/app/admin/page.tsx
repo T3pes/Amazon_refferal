@@ -7,6 +7,8 @@ import { guard } from "./guard";
 import { NotAdmin } from "./NotAdmin";
 import { Toggle } from "./RowActions";
 import { logoutAction } from "./actions";
+import { importDealsAction } from "./import-actions";
+import { TelegramButton } from "./TelegramButton";
 
 export default function AdminPage(props: PageProps<"/admin">) {
   return (
@@ -64,6 +66,12 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
         </p>
       )}
       {salvato && <p role="status" className="rounded-xl bg-good/10 px-4 py-3 text-sm text-good">Salvato. Il sito pubblico è già aggiornato.</p>}
+
+      <section className="card grid gap-2 p-5">
+        <h2 className="font-display text-lg font-semibold">Offerte automatiche</h2>
+        <p className="text-sm text-muted">Cerca su Amazon fino a 10 prodotti nuovi con sconto dal 40% nelle tue categorie e li aggiunge al sito (spariscono da soli quando l&apos;offerta finisce). Funziona quando la Creators API è attiva.</p>
+        <TelegramButton action={importDealsAction} label="🔎 Trova 10 offerte" pendingLabel="Cerco su Amazon…" plain className="btn btn-primary justify-self-start" />
+      </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
         <Stat label="Prodotti visibili" value={`${active} / ${products.length}`} />
